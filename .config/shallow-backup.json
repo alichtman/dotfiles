@@ -4,6 +4,7 @@
   "dotfiles": {
     ".config/.ghci": {},
     ".config/bat/config": {},
+    ".config/dotfiles": {},
     ".config/fastfetch/config.jsonc": {},
     ".config/fzf-notes": {},
     ".config/git/commit-template": {},
