@@ -340,8 +340,8 @@ unset file
 
 # Startup Tools / Sequence {{{
 
-year-progress
-tls
+command -v year-progress >/dev/null && year-progress
+command -v tls >/dev/null && tls
 
 if [ "$OS" = "Darwin" ]; then
     zsh-defer -c 'test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh" || true'
