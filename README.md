@@ -22,6 +22,23 @@ My default setup consists mainly of:
 ![Vim Demo](img/vim5.png)
 ![Vim Demo](img/vim6.png)
 
+## Setup
+
+On a new machine:
+
+```sh
+git clone https://github.com/alichtman/dotfiles ~/shallow-backup/dotfiles
+bash ~/shallow-backup/dotfiles/.config/dotfiles/setup.sh
+```
+
+[`setup.sh`](.config/dotfiles/setup.sh) installs the [`Brewfile`](.config/homebrew/Brewfile), runs `shallow-backup --reinstall-dots`, and copies `/etc/zshenv` into place (needs `sudo`).
+
+## `zsh` Startup Chain
+
+1. `/etc/zshenv` (`/etc/zsh/zshenv` on Debian/Ubuntu) sets `XDG_CONFIG_HOME` and `ZDOTDIR=~/.config/zsh`.
+2. `zsh` then reads `.zshenv`, `.zprofile` (login shells) and `.zshrc` (interactive shells) from `$ZDOTDIR`.
+3. `.zshrc` sources `~/.config/.secrets` if it exists, then `.aliases` and `.zfunctions`.
+
 ## Notes
 
 - These configs depend on a number of external programs which are not all documented in the dotfiles.
