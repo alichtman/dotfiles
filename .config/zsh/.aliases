@@ -135,7 +135,6 @@ alias calc='insect'
 alias cloc='tokei'
 alias cpwd='pwd | xargs echo -n | yank' # Copy the working dir to the clipboard
 alias fuck='TF_ALIAS=fuck PYTHONIOENCODING=utf-8 thefuck $(fc -ln -1)'
-alias google="googler -l en"
 alias glow='glow -p'
 alias ncdu='ncdu --color dark'
 alias notes='fzf-notes'
