@@ -102,13 +102,6 @@ alias poetrypublish="poetry publish --user $PYPI_USERNAME --password $PYPI_PASSW
 
 # END Pypi }}}
 
-# pyenv {{{
-
-# Used to install python in a way that makes YCM happy
-alias pyenv-install='env PYTHON_CONFIGURE_OPTS="--enable-framework CC=clang" pyenv install'
-
-# END pyenv }}}
-
 # Verbosity {{{
 
 alias cp='cp -iv'
