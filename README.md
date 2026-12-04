@@ -35,9 +35,16 @@ bash ~/shallow-backup/dotfiles/.config/dotfiles/setup.sh
 
 ## `zsh` Startup Chain
 
-1. `/etc/zshenv` (`/etc/zsh/zshenv` on Debian/Ubuntu) sets `XDG_CONFIG_HOME` and `ZDOTDIR=~/.config/zsh`.
-2. `zsh` then reads `.zshenv`, `.zprofile` (login shells) and `.zshrc` (interactive shells) from `$ZDOTDIR`.
-3. `.zshrc` sources `~/.config/.secrets` if it exists, then `.aliases` and `.zfunctions`.
+`zsh` reads these in order:
+
+1. `/etc/zshenv`, in every shell. It sets `XDG_CONFIG_HOME` and `ZDOTDIR=~/.config/zsh`; without it `zsh` looks in `$HOME` and reads none of the files below.
+2. `$ZDOTDIR/.zshenv`, in every shell: environment variables and `PATH`.
+3. `/etc/zprofile`, then `$ZDOTDIR/.zprofile`, in login shells. Ours is empty.
+4. `/etc/zshrc`, then `$ZDOTDIR/.zshrc`, in interactive shells: prompt, plugins and completion. Ours sources `~/.config/.secrets` if it exists, then `.aliases` and `.zfunctions`.
+
+`/etc/zshenv` must not source `.zshenv` itself: `zsh` reads it next anyway, so it would run twice.
+
+On Debian/Ubuntu the system files live in `/etc/zsh/` (`/etc/zsh/zshenv`, `/etc/zsh/zshrc`) and `/etc/zshenv` is never read, so `setup.sh` installs it as `/etc/zsh/zshenv` there.
 
 ## Notes
 
