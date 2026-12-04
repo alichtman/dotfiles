@@ -9,6 +9,7 @@
     ".config/git/commit-template": {},
     ".config/git/config": {},
     ".config/git/gitignore_global": {},
+    ".config/homebrew/Brewfile": {},
     ".config/irb/irbrc": {},
     ".config/jrnl/jrnl.yaml": {},
     ".config/kitty": {},
