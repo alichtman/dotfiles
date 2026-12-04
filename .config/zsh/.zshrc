@@ -105,9 +105,6 @@ zsh-defer _load_history_search
 
 # zsh completions {{{
 
-# https://gist.github.com/ctechols/ca1035271ad134841284?permalink_comment_id=3401477#gistcomment-3401477
-skip_global_compinit=1
-
 # Automatically refresh completions
 zstyle ':completion:*' rehash true
 # Highlight currently selected tab completion
@@ -340,8 +337,8 @@ unset file
 
 # Startup Tools / Sequence {{{
 
-year-progress
-tls
+command -v year-progress >/dev/null && year-progress
+command -v tls >/dev/null && tls
 
 if [ "$OS" = "Darwin" ]; then
     zsh-defer -c 'test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh" || true'

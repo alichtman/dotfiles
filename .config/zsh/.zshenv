@@ -147,6 +147,9 @@ export JRNL_TEMPLATE_DIR="$HOME/Desktop/Development/jrnl-templates"
 # zsh + tools
 export ZDOTDIR="$XDG_CONFIG_HOME"/zsh
 export _Z_DATA="$XDG_CACHE_HOME"/.z
+# Ubuntu's /etc/zsh/zshrc runs its own compinit unless this is set before it, so not in .zshrc.
+# https://gist.github.com/ctechols/ca1035271ad134841284?permalink_comment_id=3401477#gistcomment-3401477
+skip_global_compinit=1
 
 # zinit
 export ZINIT_HOME="$XDG_DATA_HOME"/zinit/zinit.git
