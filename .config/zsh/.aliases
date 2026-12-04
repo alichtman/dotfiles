@@ -41,7 +41,7 @@ alias cdd='cd'
 # Updates {{{
 
 alias vimup='nvim --headless "+Lazy! sync" +qa'
-alias pipup='pip list --outdated --format=freeze | grep -v "^\-e" | cut -d = -f 1  | xargs -n1 pip install -U'
+alias uvup='uv tool upgrade --all'
 alias zcomet_up='zcomet self-update && zcomet update'
 
 if [ "$OS" = "Darwin" ]; then
