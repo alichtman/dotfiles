@@ -31,7 +31,7 @@ git clone https://github.com/alichtman/dotfiles ~/shallow-backup/dotfiles
 bash ~/shallow-backup/dotfiles/.config/dotfiles/setup.sh
 ```
 
-[`setup.sh`](.config/dotfiles/setup.sh) installs the [`Brewfile`](.config/homebrew/Brewfile), runs `shallow-backup --reinstall-dots`, and copies `/etc/zshenv` into place (needs `sudo`).
+[`setup.sh`](.config/dotfiles/setup.sh) installs the [`Brewfile`](.config/homebrew/Brewfile), links `gh` into `/usr/local/bin`, runs `shallow-backup --reinstall-dots`, and copies `/etc/zshenv` into place (needs `sudo`).
 
 ## `zsh` Startup Chain
 

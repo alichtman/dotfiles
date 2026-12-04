@@ -17,6 +17,12 @@ if command -v brew >/dev/null; then
     brew bundle --file "$DOTS/.config/homebrew/Brewfile"
 fi
 
+# git/config calls gh at /usr/local/bin/gh on every machine, so link it there if missing.
+if command -v gh >/dev/null && [ ! -e /usr/local/bin/gh ]; then
+    sudo mkdir -p /usr/local/bin
+    sudo ln -sf "$(command -v gh)" /usr/local/bin/gh
+fi
+
 if ! command -v shallow-backup >/dev/null; then
     echo "shallow-backup not found: https://github.com/alichtman/shallow-backup#installation" >&2
     exit 1
