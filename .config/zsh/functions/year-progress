@@ -1,0 +1,49 @@
+#!/usr/bin/env -S zsh -f
+
+# Copyright © 2018 Kay <RedL0tus@users.noreply.github.com>
+# This work is free. You can redistribute it and/or modify it under the
+# terms of the Do What The Fuck You Want To Public License, Version 2,
+# as published by Sam Hocevar. See the LICENSE file for more details.
+
+# Modified by Aaron Lichtman in Oct 2019.
+#
+# zsh port of year-progress.sh that forks nothing (the bash version spawns ~20
+# processes for date/bc/expr/sed). Safe to `source` as well as execute:
+# everything runs in an anonymous function, so sourcing it from .zshrc skips a
+# process start and leaks no variables.
+
+() {
+    emulate -L zsh
+    zmodload -F zsh/datetime b:strftime p:EPOCHSECONDS
+
+    local green=$'\e[92m' reset=$'\e[0m'
+    local year day_str today
+    strftime -s year '%Y' $EPOCHSECONDS
+    strftime -s day_str '%j' $EPOCHSECONDS
+    strftime -s today '%b %d %Y' $EPOCHSECONDS
+
+    # %j is zero-padded; zsh arithmetic reads "093" as decimal (no OCTAL_ZEROES).
+    local -i day=$day_str total_days=365
+    (( year % 400 == 0 || (year % 4 == 0 && year % 100 != 0) )) && total_days=366
+
+    # Rounds to the nearest percent, same formula as the bash version.
+    local -i percentage=$(( 200 * day / total_days % 2 + 100 * day / total_days ))
+    local -i length=20
+    local -i filled=$(( length * percentage / 100 ))
+
+    # repeat-concatenation instead of ${(l::)} padding so the multibyte bar
+    # characters work whatever the locale.
+    local bar=''
+    repeat $filled bar+='▓'
+    repeat $(( length - filled )) bar+='░'
+
+    local msg='# Year Progress #'
+    local edge=${msg//?/#}
+    print -r -- "$green$edge"
+    print -r -- "$green$msg"
+    print -r -- "$green$edge"$'\n'"$reset"
+
+    print -r -- "Current Date:        $today"
+    print -r -- "Days Remaining:      $(( total_days - day ))"
+    print -r -- "$green$bar $percentage% complete"
+}

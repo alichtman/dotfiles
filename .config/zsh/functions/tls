@@ -1,0 +1,25 @@
+#!/usr/bin/env -S zsh -f
+# $ tls -- tmux list sessions
+# Pretty print tmux session list.
+# Written by Aaron Lichtman
+# https://github.com/alichtman/scripts/blob/master/tls/tls.zsh
+#
+# zsh port of tls.sh. Safe to `source` as well as execute: everything runs in an
+# anonymous function, so sourcing it from .zshrc skips a process start and
+# leaks no variables.
+
+() {
+    emulate -L zsh
+
+    local bold=$'\e[1m' blue=$'\e[94m' red=$'\e[31m' reset=$'\e[0m'
+    local sessions session
+
+    print -r -- $'\n'"$bold$blue  == Active tmux Sessions ==$reset"
+
+    sessions=$(tmux list-sessions -F '#{session_name}') || return
+    for session in ${(f)sessions}; do
+        print -r -- "$bold$red     [*] $session"
+    done
+
+    print -r -- "$reset"
+}

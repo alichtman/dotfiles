@@ -340,6 +340,11 @@ unset file
 
 # Startup Tools / Sequence {{{
 
+# Bundled zsh functions (functions/). Autoloaded, so they cost nothing until called
+# and run in-process instead of starting a script.
+fpath=("$ZDOTDIR/functions" $fpath)
+autoload -Uz "$ZDOTDIR"/functions/*(N:t)
+
 year-progress
 tls
 
@@ -381,8 +386,13 @@ fi
 # nvm {{{
 
 export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm use node
+# --no-use skips nvm's own version switching, which forks dozens of subshells (~2.5s).
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" --no-use
+# Same result as `nvm use node` (newest installed version), without forking.
+_nvm_versions=("$NVM_DIR"/versions/node/v*(/Nn))
+# %/ strips the trailing slash that mark_dirs adds to globbed directories.
+(( $#_nvm_versions )) && path=("${_nvm_versions[-1]%/}/bin" $path)
+unset _nvm_versions
 
 # }}}
 
