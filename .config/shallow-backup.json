@@ -4,7 +4,6 @@
   "dotfiles": {
     ".config/.ghci": {},
     ".config/bat/config": {},
-    ".config/dotfiles": {},
     ".config/fastfetch/config.jsonc": {},
     ".config/fzf-notes": {},
     ".config/git/config": {},
@@ -24,6 +23,7 @@
     ".config/radare2/radare2rc": {},
     ".config/ranger": {},
     ".config/rofi": {},
+    ".config/scripts": {},
     ".config/shallow-backup.json": {},
     ".config/starship.toml": {},
     ".config/task/taskrc": {},
