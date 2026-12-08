@@ -32,3 +32,4 @@ brew "uv"
 brew "yt-dlp"
 
 cask "1password-cli" if OS.mac?
+cask "font-hack" if OS.mac?
