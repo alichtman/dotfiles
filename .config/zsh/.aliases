@@ -131,7 +131,7 @@ alias b64='base64'
 alias batp='bat --paging=always'
 alias cal='calz'
 alias cat='bat'
-alias calc='insect'
+alias calc='numbat'
 alias cloc='tokei'
 alias cpwd='pwd | xargs echo -n | yank' # Copy the working dir to the clipboard
 alias glow='glow -p'
