@@ -36,9 +36,3 @@ shallow-backup --reinstall-dots --no-splash
 
 # shallow-backup cannot write to /etc without root, so zshenv (it sets ZDOTDIR) is copied here.
 sudo cp "$DOTS/:etc/zshenv" /etc/zshenv
-
-# Debian/Ubuntu zsh reads /etc/zsh/zshenv instead, so that file gets one line that sources ours.
-HOOK='[ -r /etc/zshenv ] && . /etc/zshenv'
-if [ -f /etc/zsh/zshenv ] && ! grep -qxF "$HOOK" /etc/zsh/zshenv; then
-    echo "$HOOK" | sudo tee -a /etc/zsh/zshenv >/dev/null
-fi

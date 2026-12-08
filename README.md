@@ -44,7 +44,7 @@ bash ~/shallow-backup/dotfiles/.config/scripts/setup.sh
 
 `/etc/zshenv` must not source `.zshenv` itself: `zsh` reads it next anyway, so it would run twice.
 
-On Debian/Ubuntu the system files live in `/etc/zsh/` (`/etc/zsh/zshenv`, `/etc/zsh/zshrc`) and `/etc/zshenv` is never read, so `setup.sh` adds a line to `/etc/zsh/zshenv` that sources it.
+On Debian/Ubuntu the system files live in `/etc/zsh/` (`/etc/zsh/zshenv`, `/etc/zsh/zshrc`) and `/etc/zshenv` is never read. `setup.sh` does not handle that.
 
 ## Notes
 
