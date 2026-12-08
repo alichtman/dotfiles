@@ -23,9 +23,12 @@ if command -v gh >/dev/null && [ ! -e /usr/local/bin/gh ]; then
     sudo ln -sf "$(command -v gh)" /usr/local/bin/gh
 fi
 
+# The Brewfile installs shallow-backup. Without Homebrew it comes from uv, which is installed first if missing.
+# UV_NO_MODIFY_PATH keeps the installer out of the shell profiles: .zshenv already has ~/.local/bin on PATH.
 if ! command -v shallow-backup >/dev/null; then
-    echo "shallow-backup not found: https://github.com/alichtman/shallow-backup#installation" >&2
-    exit 1
+    export PATH="$PATH:$HOME/.local/bin"
+    command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+    uv tool install shallow-backup
 fi
 
 # Config and git repo go in first so shallow-backup has nothing to prompt for.
