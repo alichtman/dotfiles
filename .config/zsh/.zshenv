@@ -218,11 +218,10 @@ export PATH="$PATH:$HOME/.local/share/gem/ruby/3.1.0/bin"
 typeset -U PATH
 export PATH
 
-# GNU-getopt
+# Homebrew
 
 if [ $OS = "Darwin" ]; then
     export BREW_PREFIX="$(brew --prefix)"
-    export FLAGS_GETOPT_CMD="$BREW_PREFIX/opt/gnu-getopt/bin/getopt"
 fi
 
 
