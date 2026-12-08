@@ -134,7 +134,6 @@ alias cat='bat'
 alias calc='insect'
 alias cloc='tokei'
 alias cpwd='pwd | xargs echo -n | yank' # Copy the working dir to the clipboard
-alias fuck='TF_ALIAS=fuck PYTHONIOENCODING=utf-8 thefuck $(fc -ln -1)'
 alias glow='glow -p'
 alias ncdu='ncdu --color dark'
 alias notes='fzf-notes'
@@ -246,7 +245,6 @@ alias tmux.conf="vim $XDG_CONFIG_HOME/tmux/tmux.conf"
 
 alias neofetch='fastfetch'
 alias fetch='fastfetch'
-alias gitstats='onefetch'
 alias mandelbrot='bash ~/bin/mandelbrot'
 alias matrix='unimatrix -s 93'
 alias news='newsroom'
