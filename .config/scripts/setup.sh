@@ -17,12 +17,6 @@ if command -v brew >/dev/null; then
     brew bundle --file "$DOTS/.config/homebrew/Brewfile"
 fi
 
-# git/config calls gh at /usr/local/bin/gh on every machine, so link it there if missing.
-if command -v gh >/dev/null && [ ! -e /usr/local/bin/gh ]; then
-    sudo mkdir -p /usr/local/bin
-    sudo ln -sf "$(command -v gh)" /usr/local/bin/gh
-fi
-
 # The Brewfile installs shallow-backup. Without Homebrew it comes from uv, which is installed first if missing.
 # UV_NO_MODIFY_PATH keeps the installer out of the shell profiles: .zshenv already has ~/.local/bin on PATH.
 if ! command -v shallow-backup >/dev/null; then
