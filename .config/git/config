@@ -36,7 +36,6 @@
 	whitespace = red reverse
 [commit]
 	gpgsign = true
-	template = ~/.config/git/commit-template
 [merge]
 	tool = code
 [diff]
