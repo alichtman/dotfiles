@@ -8,7 +8,12 @@
 #
 # }}}
 
-export OS="$(uname -s)"
+# $OSTYPE is a builtin; avoids forking uname on every zsh (including scripts).
+case "$OSTYPE" in
+    darwin*) export OS="Darwin" ;;
+    linux*)  export OS="Linux" ;;
+    *)       export OS="$(uname -s)" ;;
+esac
 
 ####################
 # Editors and Pagers
@@ -38,7 +43,7 @@ case ":$XDG_DATA_DIRS:" in
     *) XDG_DATA_DIRS="$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share" ;;
 esac
 export XDG_DATA_DIRS
-[ "$OS" = "Linux" ] && export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+[ "$OS" = "Linux" ] && export XDG_RUNTIME_DIR="/run/user/$UID"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 ############################
