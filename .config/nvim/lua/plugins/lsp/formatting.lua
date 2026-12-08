@@ -30,7 +30,7 @@ return {
         lua = { "stylua" }, -- Fast, highly configurable
 
         -- Python
-        python = { "isort", "black" }, -- isort for imports, black for code
+        python = { "ruff_organize_imports", "ruff_format" }, -- ruff for imports and code
 
         -- Rust
         rust = { "rustfmt" }, -- Official formatter

@@ -36,7 +36,6 @@
 	whitespace = red reverse
 [commit]
 	gpgsign = true
-	template = ~/.config/git/commit-template
 [merge]
 	tool = code
 [diff]
@@ -58,6 +57,6 @@
 [init]
 	defaultBranch = main
 [credential "https://github.com"]
-	helper = !/usr/local/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = !/usr/local/bin/gh auth git-credential
+	helper = !gh auth git-credential

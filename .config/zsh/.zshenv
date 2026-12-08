@@ -152,6 +152,9 @@ export JRNL_TEMPLATE_DIR="$HOME/Desktop/Development/jrnl-templates"
 # zsh + tools
 export ZDOTDIR="$XDG_CONFIG_HOME"/zsh
 export _Z_DATA="$XDG_CACHE_HOME"/.z
+# Ubuntu's /etc/zsh/zshrc runs its own compinit unless this is set before it, so not in .zshrc.
+# https://gist.github.com/ctechols/ca1035271ad134841284?permalink_comment_id=3401477#gistcomment-3401477
+skip_global_compinit=1
 
 # zinit
 export ZINIT_HOME="$XDG_DATA_HOME"/zinit/zinit.git
@@ -215,11 +218,10 @@ export PATH="$PATH:$HOME/.local/share/gem/ruby/3.1.0/bin"
 typeset -U PATH
 export PATH
 
-# GNU-getopt
+# Homebrew
 
 if [ $OS = "Darwin" ]; then
     export BREW_PREFIX="$(brew --prefix)"
-    export FLAGS_GETOPT_CMD="$BREW_PREFIX/opt/gnu-getopt/bin/getopt"
 fi
 
 

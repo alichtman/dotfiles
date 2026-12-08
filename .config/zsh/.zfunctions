@@ -145,7 +145,7 @@ function cheat() {
 }
 
 function yt-download-audio() {
-	youtube-dl -x --audio-format=mp3 $1
+	yt-dlp -x --audio-format=mp3 $1
 }
 
 # https://gist.github.com/emreberge/1424710
