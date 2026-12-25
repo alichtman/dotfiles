@@ -1,6 +1,19 @@
 # .zshrc for macOS and Linux
 # Aaron Lichtman (@alichtman)
 
+# Homebrew PATH {{{
+
+# Must be here, not only in .zshenv: in login shells, macOS's /etc/zprofile runs
+# path_helper after .zshenv, which moves Homebrew behind /usr/bin.
+if [ "$OS" = "Darwin" ]; then
+    typeset -U path
+    # Keep nvm's active node ahead of Homebrew's node
+    path=(${NVM_BIN:+$NVM_BIN} /opt/homebrew/bin /opt/homebrew/sbin $path)
+    export PATH
+fi
+
+# END Homebrew PATH }}}
+
 # Prompt {{{
 
 # Config in ~/.config/starship.toml
