@@ -22,7 +22,6 @@
     ".config/python": {},
     ".config/radare2/radare2rc": {},
     ".config/ranger": {},
-    ".config/rofi": {},
     ".config/scripts": {},
     ".config/shallow-backup.json": {},
     ".config/starship.toml": {},
@@ -52,6 +51,7 @@
     ".config/ranger/plugins/*",
     ".config/tmux/plugins",
     ".config/tmux/resurrect",
+    ".config/zsh/.zsh_sessions",
     ".ssh/*",
     ".pypirc"
   ],
