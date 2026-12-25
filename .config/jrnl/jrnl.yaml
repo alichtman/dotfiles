@@ -14,10 +14,9 @@ highlight: true
 indent_character: "|"
 journals:
   default:
-    encrypt: true
+    encrypt: false
     journal: ~/Documents/journals/journal.txt
   oscp:
-    encrypt: true
     journal: ~/Documents/journals/oscp.txt
 linewrap: auto
 tagsymbols: "@"
