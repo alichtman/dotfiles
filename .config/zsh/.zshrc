@@ -166,7 +166,7 @@ if hash pyenv 2>/dev/null; then
     _pyenv_init() {
         unfunction _pyenv_init pyenv python python3 2>/dev/null
         eval "$(pyenv init -)"
-        pyenv global 3.14.3
+        pyenv global 3.15.3
     }
     pyenv()   { _pyenv_init; pyenv   "$@" }
     python()  { _pyenv_init; python  "$@" }

@@ -1,4 +1,6 @@
 {
+  "manage": "dotfiles",
+  "dotfiles_path": "~/.local/share/shallow-backup/dotfiles",
   "backup_path": "~/shallow-backup",
   "lowest_supported_version": "5.0.0a",
   "dotfiles": {
@@ -62,5 +64,9 @@
     "/Users/alichtman/Library/Application Support/Code/User/Snippets": "vscode/Snippets",
     "/Users/alichtman/Library/Application Support/Code/User/keybindings.json": "vscode/keybindings",
     "/Users/alichtman/Library/Preferences/com.apple.Terminal.plist": "terminal_plist"
+  },
+  "auto-backups": {
+    "interval": "0 9 * * *",
+    "auto-push-to-remote": true
   }
 }
